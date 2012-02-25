@@ -7,6 +7,6 @@ The recommended way to use IoC containers is that the [Composition Root](http://
 ## Documentation: 
 * [[Factory Interface]]
 * [Factory Interface - Named Bindings](Factory-interface,-custom-instance-provider)
-* [[Factory Interface - custom instance provider]](Factory-interface,-custom-instance-provider)
+* [Factory Interface - custom instance provider](Factory-interface,-custom-instance-provider)
 * [[Func]]
 * [[Lazy]]
