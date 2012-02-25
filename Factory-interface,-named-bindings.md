@@ -24,5 +24,5 @@ private class UseFirstArgumentAsNameInstanceProvider : StandardInstanceProvider
     }
 }
 
-this.Bind<IMyFactory>().ToFactory(() => new UseFirstArgumentAsNameInstanceProvider());
+this.Bind&lt;IMyFactory&gt;().ToFactory(() => new UseFirstArgumentAsNameInstanceProvider());
 </pre>
