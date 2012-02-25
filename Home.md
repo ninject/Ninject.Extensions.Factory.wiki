@@ -5,4 +5,8 @@ The recommended way to use IoC containers is that the [Composition Root](http://
 * Latest build: [http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifact](http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt487&buildId=lastSuccessful&tab=artifact)
 
 ## Documentation: 
-* [[Setting up an MVC3 application]]
+* [[Factory Interface]]
+* [[Factory Interface - Named Bindings]]
+* [[Factory Interface - Custom instance provider]]
+* [[Func]]
+* [[Lazy]]
