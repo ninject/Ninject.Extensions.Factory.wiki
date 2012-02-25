@@ -1,0 +1,1 @@
+# Factory interface - custom instance provider
