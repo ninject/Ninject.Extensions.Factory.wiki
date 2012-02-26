@@ -7,8 +7,8 @@ Another unfortunately common antipattern which can become prevalent in the face 
 
 This is where factories come into play. Instead of injecting a Kernel into types that need to create new instances we instead have the Container generate an implementation of a suitable factory on the fly and inject an instance of it to fulfil the [Abstract Factory](http://en.wikipedia.org/wiki/Abstract_factory_pattern) interface required by the consuming component. This factory is responsible for creating the new instances (internally, opaquely using the Kernel to realize the goal). There are two key ways in which one can employ this mechanism: 
 
-# request a factory interface type (which does not have a matching `Bind<>` in the Kernel)
-# request a `Func<T>` or `Lazy<T>` (these act in the same manner but without introducing a specific named Type into the system)
+1. request a factory interface type (which does not have a matching `Bind<>` in the Kernel)
+1. request a `Func<T>` or `Lazy<T>` (these act in the same manner but without introducing a specific named Type into the system)
 
 Both ways are covered by this extension.
 
