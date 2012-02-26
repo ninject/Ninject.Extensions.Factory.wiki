@@ -1,9 +1,10 @@
-The recommended way to add factories is to define an interface containing one or several methods to create the required dependencies as shown by the next code snippet.
+The recommended way to add factories is to define an interface containing one (or several) methods to create the required dependencies as illustrated by:-
 
 <pre class="syntax brush-csharp">
 public class Foo
 {
-    private IBarFactroy barFactroy;
+    readonly IBarFactory barFactory;
+
     public Foo(IBarFactory barFactory)
     {
         this.barFactory = barFactory;
@@ -11,7 +12,7 @@ public class Foo
  
     public void Do()
     {
-        var bar = this.barFactroy.CreateBar();
+        var bar = this.barFactory.CreateBar();
         ...
     }
 }
@@ -22,18 +23,19 @@ public interface IBarFactory
 }
 </pre>
 
-This interface is declared at the same place as the class that is using it. In the binding configuration it can now be bound using the new ToFactory() method. This tells Ninject that it shall automatically implement a factory class for the specified interface and inject a new instance of this factory into each object that request an instance of the factory interface.
+This interface is declared near to the class that is using it (i.e., it doesn't have to go into a common Assemlby unless you have other good reasons to do so). In the binding configuration it can now be bound using the ToFactory() Kernel extension method within the extension Assembly. This tells Ninject that it is to automatically implement a factory type which fulfills the specified interface and inject an instance of this factory class into each object instance that requests an instance of the factory interface as it is being activated. In the case of our preceding example, the Binding statement looks kie this:-
 
 <pre class="syntax brush-csharp">
 kernel.Bind<IBarFactory>().ToFactory();
 </pre>
 
-Sometimes it is necessary to pass some parameters to the new instance. This can be done very simply by adding those parameters to the factory method. The extension uses the convention that you have to use the same parameter names in the factory like you did in the constructor of the created object. The order of the parameters in the factory method and constructor do not have to match.
+Sometimes it is necessary to supply some arguments to parameters of the type being created. This can be achieved simply by adding the necessary parameters to the factory method declaration. The extension uses the convention that you use the same parameter names in the factory method declaration as you do in the constructor of the type the factory is to resolve. The order of the parameters in the factory method and the constructor of the type being resolved do not have to match.
 
 <pre class="syntax brush-csharp">
 public class Foo
 {
-    private IBarFactroy barFactroy;
+    readonly IBarFactory barFactory;
+
     public Foo(IBarFactory barFactory)
     {
         this.barFactory = barFactory;
@@ -41,7 +43,7 @@ public class Foo
  
     public void Do(int x, int y)
     {
-        var bar = this.barFactroy.CreateBar(x, y);
+        var bar = this.barFactory.CreateBar(x, y);
         ...
     }
 }
@@ -58,20 +60,22 @@ public class Bar
     }
 }
  
-foo.Do(1, 2); // Creates a Bar instance with x = 1, y = 2
+foo.Do(1, 2); // Creates a Bar instance with argument values x = 1, y = 2
 </pre>
 
-Behind the scenes Ninject will create a proxy that implements the specified factory interface and intercept all methods so that the proxy behaves like the following implementation of the factory interface:
+Behind the scenes Ninject will create a proxy that implements the specified factory interface and handle all methods so that the proxy behaves like the following implementation of the factory interface:
+
 <pre class="syntax brush-csharp">
 public class BarFactory : IBarFactory
 {
-    private IResolutionRoot resolutionRoot;
+    readonly IResolutionRoot resolutionRoot;
+
     public BarFactory(IResolutionRoot resolutionRoot)
     {
         this.resolutionRoot = resolutionRoot;
     }
  
-    public Bar CreateBar(int y, int x)
+    Bar IBarFactory.CreateBar(int y, int x)
     {
         return this.resolutionRoot.Get<Bar>(
             new ConstructorArgument("y", y),
