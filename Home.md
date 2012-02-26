@@ -5,7 +5,12 @@ Unfortunately, many applications can’t create everything at once at a single p
 
 Another unfortunately common antipattern which can become prevalent in the face of these types of constraints is use of the [Service Locator antipattern](http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx).
 
-This is where factories come into play. Instead of injecting the Kernel into types that need to create new instances we instead inject an instance of an [Abstract Factory](http://en.wikipedia.org/wiki/Abstract_factory_pattern). This factory is responsible for creating the new instances (internally, indirectly using the Kernel to realize the goal). There are two ways to implement such a factory: A factory interface and as a Func or Lazy. Both ways are covered by this extension.
+This is where factories come into play. Instead of injecting a Kernel into types that need to create new instances we instead have the Container generate an implementation of a suitable factory on the fly and inject an instance of it to fulfil the [Abstract Factory](http://en.wikipedia.org/wiki/Abstract_factory_pattern) interface required by the consuming component. This factory is responsible for creating the new instances (internally, opaquely using the Kernel to realize the goal). There are two key ways in which one can employ this mechanism: 
+
+# request a factory interface type (which does not have a matching `Bind<>` in the Kernel)
+# request a `Func<T>` or `Lazy<T>` (these act in the same manner but without introducing a specific named Type into the system)
+
+Both ways are covered by this extension.
 
 ## Binaries
 * Latest build: [http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifact](http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt487&buildId=lastSuccessful&tab=artifact)
