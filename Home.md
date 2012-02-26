@@ -17,7 +17,7 @@ Both mechanism are covered by this extension.
 
 ## Documentation: 
 * [[Factory Interface]]
-* [Factory Interface - Named Bindings](Factory-interface,-custom-instance-provider)
-* [Factory Interface - custom instance provider](Factory-interface,-custom-instance-provider)
+* [Factory Interface - Named Bindings](Factory-interface---custom-instance-provider)
+* [Factory Interface - custom instance provider](Factory-interface---custom-instance-provider)
 * [[Func]]
 * [[Lazy]]
