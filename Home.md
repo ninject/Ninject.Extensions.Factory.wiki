@@ -1,7 +1,7 @@
 ## Introduction
-The recommended approach to employing an IoC container in a software system is that the [Composition Root](http://blog.ploeh.dk/2011/07/28/CompositionRoot.aspx) of the application be the single place where the container is touched directly.
+The recommended approach to employing a DI container in a software system is that the [Composition Root](http://blog.ploeh.dk/2011/07/28/CompositionRoot.aspx) of the application be the single place where the container is touched directly.
 
-Unfortunately, many applications can’t create everything at once at a single point in time as application starts up or at the beginning of each incoming web/WCF request because not everything is known at this moment. These applications need a way to create new instances using the Kernel at a later time. Preferably this is done without introducing a reference to the container.
+Unfortunately, many applications can’t create everything at once at a single point in time as application starts up or at the beginning of each incoming web/WCF request because not everything is known at that moment. These applications need a way to create new instances using the Kernel at a later time. Preferably this is done without introducing a reference to the container's types (or worse the container Kernel itself) away from the Composition Root.
 
 Another unfortunately common antipattern which can become prevalent in the face of these types of constraints is use of the [Service Locator antipattern](http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx).
 
