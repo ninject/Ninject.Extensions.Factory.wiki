@@ -5,12 +5,12 @@ Unfortunately, many applications can’t create everything at once at a single p
 
 Another unfortunately common antipattern which can become prevalent in the face of these types of constraints is use of the [Service Locator antipattern](http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx).
 
-This is where factories come into play. Instead of injecting a Kernel into types that need to create new instances we instead have the Container generate an implementation of a suitable factory on the fly and inject an instance of it to fulfil the [Abstract Factory](http://en.wikipedia.org/wiki/Abstract_factory_pattern) interface required by the consuming component. This factory is responsible for creating the new instances (internally, opaquely using the Kernel to realize the goal). There are two key ways in which one can employ this mechanism: 
+This is where factories come into play. Instead of injecting a Kernel into types that need to create new instances we instead have the Container generate an implementation of a suitable factory on the fly and inject an instance of it to fulfill the [Abstract Factory](http://en.wikipedia.org/wiki/Abstract_factory_pattern) interface required by the consuming component. This factory is responsible for creating the new instances (internally, opaquely using the Kernel to realize the goal). There are two key ways in which one can employ this mechanism: 
 
-1. request a factory interface type
-1. request a Func delegate or Lazy type (these act in the same manner but without you introducing a specific named Type into the system)
+1. request a factory interface type (requires a Bind..ToFactory registration)
+1. request a Func delegate or Lazy type (these act in the same manner but without you introducing a specific named Type into the system and no explicit binding is required)
 
-Both mechanism are covered by this extension.
+Both mechanisms are handled by this extension.
 
 ## Binaries
 * Latest build: [http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifact](http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt487&buildId=lastSuccessful&tab=artifact)
