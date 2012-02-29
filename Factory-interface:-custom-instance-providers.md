@@ -1,4 +1,4 @@
-# Factory interface: Custom instance provider
+# Factory interface: Custom instance providers
 
 In some cases the default generated instance provider may not meet your exact requirements. In this circumstance, you can create your own implementation with customised behavior. This is achieved by implementing the IInstanceProvider interface:
 
