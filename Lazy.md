@@ -1,9 +1,14 @@
-Sometimes the creation of a dependency must be postponed because it uses a lot of resources or it is heavy to create and rarely used. In this case you can inject Lazy instead of IDependency. This way, the creation of the dependency will be postponed until the Value of the Lazy is accessed the first time. This instance will be reused for all following accesses to Value.
+Sometimes it is necessary to defer the resolution of a dependency for reasons such being overly expensive to create during startup and/or being rarely used. In these cases, one can have a Lazy&lt;IDepndency&gt; injected instead of IDependency.
+
+When employing this mechanism, the creation of the dependency is deferred until the .Value of the Lazy is accessed for the first time. This lazy-created instance will then be reused for all subsequent accesses to .Value.
+
+The following illustrates how to utilise Func&lt;T&gt;-injection:
 
 <pre class="syntax brush-csharp">
-public class Foo
+class Foo
 {
-    private Lazy&lt;Bar&gt; lazyBar;
+    readonly Lazy&lt;Bar&gt; lazyBar;
+
     public Foo(Lazy&lt;Bar&gt; bar)
     {
         this.lazyBar = bar;
@@ -16,3 +21,5 @@ public class Foo
     }
 }
 </pre>
+
+It is not necessary to perform any Bindings etc. to enable the Lazy&lt;T&gt; mechanism; it is processed implicitly  by the default [instance provider](factory-interface%3a-custom-instance-providers)
