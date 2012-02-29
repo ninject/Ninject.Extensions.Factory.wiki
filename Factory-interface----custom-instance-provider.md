@@ -38,7 +38,7 @@ In most cases it is easier to derive from the [StandardInstanceProvider](https:/
     MethodInfo methodInfo, 
     object[] arguments)</pre>
         </td>
-        <td>Used to override the default naming convention: The default behavior is described in the previous section.</td>
+        <td>Used to override the default naming convention: The default behavior is described in [the previous section][Factory interface - Named Bindings].</td>
     </tr>
     <tr>
         <td><pre class="syntax brush-csharp">ConstructorArgument[] GetConstructorArguments(
