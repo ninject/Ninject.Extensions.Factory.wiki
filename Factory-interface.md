@@ -23,13 +23,13 @@ public interface IBarFactory
 }
 </pre>
 
-This interface is declared near to the class that is using it (i.e., it doesn't have to go into a common Assemlby unless you have other good reasons to do so). In the binding configuration it can now be bound using the ToFactory() Kernel extension method within the extension Assembly. This tells Ninject that it is to automatically implement a factory type which fulfills the specified interface and inject an instance of this factory class into each object instance that requests an instance of the factory interface as it is being activated. In the case of our preceding example, the Binding statement looks kie this:-
+This interface is declared near to the class that is using it (i.e., it doesn't have to go into a common Assembly unless you have other good reasons to do so). In the binding configuration it can now be bound using the ToFactory() Kernel extension method within the extension Assembly. This tells Ninject that it is to automatically implement a factory type to fulfill the specified interface and inject an instance of this factory into any object instance that requests an instance of the factory interface as it is being activated. In the case of our preceding example, the Binding statement looks like this:-
 
 <pre class="syntax brush-csharp">
 kernel.Bind&lt;IBarFactory&gt;().ToFactory();
 </pre>
 
-Sometimes it is necessary to supply some arguments to parameters of the type being created. This can be achieved simply by adding the necessary parameters to the factory method declaration. The extension uses the convention that you use the same parameter names in the factory method declaration as you do in the constructor of the type the factory is to resolve. The order of the parameters in the factory method and the constructor of the type being resolved do not have to match.
+Sometimes it is necessary to supply some arguments to parameters of the type being created. This can be achieved simply by adding the necessary parameters to the method declaration on the interface. The extension uses the convention that the parameter names in the method declaration should match the types and names used on the constructor of the type the factory is to resolve. The order of the parameters in the factory method and the constructor of the type being resolved do not have to match.
 
 <pre class="syntax brush-csharp">
 public class Foo
@@ -63,7 +63,7 @@ public class Bar
 foo.Do(1, 2); // Creates a Bar instance with argument values x = 1, y = 2
 </pre>
 
-Behind the scenes Ninject will create a proxy that implements the specified factory interface and handle all methods so that the proxy behaves like the following implementation of the factory interface:
+Behind the scenes, Ninject will create a dynamic proxy that implements the specified factory interface and set up interceptions to handle all methods so that the proxy behaves like the following implementation of the factory interface:
 
 <pre class="syntax brush-csharp">
 public class BarFactory : IBarFactory
@@ -84,4 +84,4 @@ public class BarFactory : IBarFactory
 }
 </pre>
 
-Note that IBarFactory is not restricted to just having a single method on the interface. One could easily create an interface that offers multiple ways of resolving instances of Bar by simply adding more factory method declarations to the interface as desired. Each method will be generated appropriately as part of the singe Bind<>.ToFactory() registration.
+Note that IBarFactory is not restricted to just having a single method on the interface. If desired, one can create an interface that offers myriad ways of resolving instances of Bar by simply adding more factory method declarations to the interface as desired. Each such method will automatically get generated as needed without requiring anything other than a the single Bind&lt;T&gt;().ToFactory() registration for the factory interface type.
