@@ -8,7 +8,7 @@ leads to the internally generated code performing the equivalent of the followin
 
 <pre class="syntax brush-csharp">resolutionRoot.Get&lt;IFoo&gt;("MySpecialFoo");</pre>
 
-== Example customisation: Treating the first factory method parameter as a name specifier
+## Example customisation: Treating the first factory method parameter as a name specifier
 
 If you wish to control the binding name based on a string in your code rather than this convention, this can be achieved by hooking in a [custom instance provider](Factory interface   custom instance provider) implemented as follows:-
 
