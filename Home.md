@@ -17,7 +17,7 @@ Both mechanisms are handled by this extension.
 
 ## Documentation: 
 * [[Factory Interface]]
-* [[Factory Interface  Named Bindings]]
-* [[Factory Interface  Custom Instance Provider]]
+* [[Factory Interface: Referencing Named Bindings]]
+* [[Factory Interface: Custom Instance Providers]]
 * [[Func]]
 * [[Lazy]]
