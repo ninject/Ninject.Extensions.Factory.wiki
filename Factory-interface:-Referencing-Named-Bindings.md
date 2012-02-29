@@ -1,6 +1,6 @@
-# Factory interface: named bindings
+# Factory interface: Referencing Named Bindings
 
-In some cases when employing an [Abstract Factory](http://en.wikipedia.org/wiki/Abstract_Factory_pattern) using the extension, one wants to use a specific Named Binding (i.e., where the Bind&lt;T&gt; expression terminates in a .Named("name") subexpression. The default instance provider of the extension used a convention of attempting to resolve an instance based on a named binding whenever the name of the method declaration on the abstract factory interface method starts with “Get”. For instance:-
+In some cases when employing an [Abstract Factory](http://en.wikipedia.org/wiki/Abstract_Factory_pattern) using the extension, one wants to use a specific Named Binding (i.e., where the Bind&lt;T&gt; expression terminates in a .Named("name") subexpression). The default instance provider of the extension used a convention of attempting to resolve an instance based on a named binding whenever the name of the method declaration on the abstract factory interface method starts with “Get”. For instance:-
 
 <pre class="syntax brush-csharp">IFoo GetMySpecialFoo()</pre> 
 
