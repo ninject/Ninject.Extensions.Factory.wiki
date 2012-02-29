@@ -6,16 +6,16 @@ In some cases the default generated instance provider may not meet your exact re
 ```text
 /// <summary>
 /// Provides instances to the interceptor.
-/// &lt;/summary&gt;
+/// </summary>
 public interface IInstanceProvider
 {
-    /// &lt;summary>
+    /// <summary>
     /// Gets an instance for the specified method and arguments.
-    /// &lt;/summary>
-    /// &lt;param name="instanceResolver"&lt;The instance resolver.&lt;/param&gt;
-    /// &lt;param name="methodInfo"&gt;The method info of the method that was called on the factory.&lt;/param&gt;
-    /// &lt;param name="arguments"&gt;The arguments that were passed to the factory.&lt;/param&gt;
-    /// &lt;returns&gt;The newly created instance.&lt;/returns&gt;
+    /// </summary>
+    /// <param name="instanceResolver">The instance resolver.</param>
+    /// <param name="methodInfo">The method info of the method that was called on the factory.</param>
+    /// <param name="arguments">The arguments that were passed to the factory.</param>
+    /// <returns>The newly created instance.</returns>
     object GetInstance(IInstanceResolver instanceResolver, MethodInfo methodInfo, object[] arguments);
 }
 ```
