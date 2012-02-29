@@ -25,6 +25,10 @@ class UseFirstArgumentAsNameInstanceProvider : StandardInstanceProvider
         return base.GetConstructorArguments(methodInfo, arguments).Skip(1).ToArray();
     }
 }
+</pre>
 
+using the following Binding expression syntax:-
+
+<pre class="syntax brush-csharp">
 this.Bind&lt;IMyFactory&gt;().ToFactory(() => new UseFirstArgumentAsNameInstanceProvider());
 </pre>
