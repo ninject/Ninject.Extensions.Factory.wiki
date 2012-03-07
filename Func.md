@@ -16,7 +16,7 @@ class Foo
  
     public void Do()
     {
-        var bar = this.barFactroy();
+        var bar = this.barFactory();
         ...
     }
 }
