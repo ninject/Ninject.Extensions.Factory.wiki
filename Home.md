@@ -14,7 +14,7 @@ Both mechanisms are handled by this extension.
 
 ## Binaries
 * Current release: [http://code.google.com/p/ninject2/downloads/list?q=Ninject.Extensions.Factory](http://code.google.com/p/ninject2/downloads/list?q=Ninject.Extensions.Factory)
-* Latest build: [http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt487&buildId=lastSuccessful&tab=artifact](http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt487&buildId=lastSuccessful&tab=artifact)
+* Latest build: [http://teamcity.codebetter.com/viewLog.html?buildId=lastSuccessful&buildTypeId=bt487&tab=artifacts](http://teamcity.codebetter.com/viewLog.html?buildId=lastSuccessful&buildTypeId=bt487&tab=artifacts)
 
 ## Documentation: 
 * [[Factory Interface]]
