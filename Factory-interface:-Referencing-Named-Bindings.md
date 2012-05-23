@@ -8,6 +8,30 @@ leads to the internally generated code performing the equivalent of the followin
 
 <pre class="syntax brush-csharp">resolutionRoot.Get&lt;IFoo&gt;("MySpecialFoo");</pre>
 
+## Using NamedLikeFactoryMethod extension method to get name directly from factory method
+
+Instead of specifying a string in the named binding like in the example above, you can use the extension method NamedLikeFactoryMethod.
+
+For example, if you have a factory like this:
+<pre class="syntax brush-csharp">
+public interface IFooFactory
+{
+    IFoo GetMySpecialFoo();
+}
+</pre>
+
+Instead of defining the binding with a name specified by a string:
+<pre class="syntax brush-csharp">
+kernel.Bind<IFoo>().To<Foo>().Named("MySpecialFoo")
+</pre>
+
+You can write:
+<pre class="syntax brush-csharp">
+kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod&lt;IFooFactory&gt;(f => f.GetMySpecialFoo())
+</pre>
+
+This makes the naming convention explicit and therefore is easier to refactor.
+
 ## Example customisation: Treating the first factory method parameter as a name specifier
 
 If you wish to control the binding name based on a string in your code rather than this convention, this can be achieved by hooking in a [custom instance provider](Factory interface   custom instance provider) implemented as follows:-
