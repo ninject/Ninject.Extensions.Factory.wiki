@@ -22,3 +22,4 @@ Both mechanisms are handled by this extension.
 * [[Factory Interface: Custom Instance Providers]]
 * [[Func]]
 * [[Lazy]]
+* "Introductory all-in-one blog post (base material for this wiki)":http://www.planetgeek.ch/2011/12/31/ninject-extensions-factory-introduction/
