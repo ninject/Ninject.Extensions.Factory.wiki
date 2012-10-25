@@ -2,7 +2,7 @@ Sometimes it is necessary to defer the resolution of a dependency for reasons su
 
 When employing this mechanism, the creation of the dependency is deferred until the .Value of the Lazy is accessed for the first time. This lazy-created instance will then be reused for all subsequent accesses to .Value.
 
-The following illustrates how to utilise Func&lt;T&gt;-injection:
+The following illustrates how to utilise Lazy&lt;T&gt;-injection:
 
 <pre class="syntax brush-csharp">
 class Foo
