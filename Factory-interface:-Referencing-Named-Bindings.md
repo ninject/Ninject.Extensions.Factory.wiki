@@ -22,12 +22,12 @@ public interface IFooFactory
 
 Instead of defining the binding with a name specified by a string:
 <pre class="syntax brush-csharp">
-kernel.Bind<IFoo>().To<Foo>().Named("MySpecialFoo")
+kernel.Bind&lt;IFoo&gt;().To&lt;Foo&gt;().Named("MySpecialFoo")
 </pre>
 
 You can write:
 <pre class="syntax brush-csharp">
-kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod&lt;IFooFactory&gt;(f => f.GetMySpecialFoo())
+kernel.Bind&lt;IFoo&gt;().To&lt;Foo&gt;().NamedLikeFactoryMethod&lt;IFooFactory&gt;(f => f.GetMySpecialFoo())
 </pre>
 
 This makes the naming convention explicit and therefore is easier to refactor.
