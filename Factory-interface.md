@@ -85,3 +85,5 @@ public class BarFactory : IBarFactory
 </pre>
 
 Note that IBarFactory is not restricted to just having a single method on the interface. If desired, one can create an interface that offers myriad ways of resolving instances of Bar by simply adding more factory method declarations to the interface as desired. Each such method will automatically get generated as needed without requiring anything other than a the single Bind&lt;T&gt;().ToFactory() registration for the factory interface type.
+
+**Also note that there is a naming convention used by the extension.  Any method in the factory interface that begins Getxxxxx will be interpreted as a Named Binding rather than a normal resolution.**
