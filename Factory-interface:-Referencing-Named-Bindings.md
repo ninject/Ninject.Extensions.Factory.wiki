@@ -34,6 +34,34 @@ kernel.Bind&lt;IFoo&gt;().To&lt;Foo&gt;().NamedLikeFactoryMethod&lt;IFooFactory&
 
 This makes the naming convention explicit and therefore is easier to refactor.
 
+## Using `WhenAnyAncestorNamedLikeFactoryMethod` to define conditional bindings on factory methods
+
+Imagine the scenario that you want to use a different instance as a dependency depending on the factory method that created the tree of instances. You can define a constraint on a binding with `WhenAnyAncestorNamedLikeFactoryMethod` that is met only when any ancestor (instances above in the dependency tree of instances) was created over a named binding with the name of the factory method (typically by using `NamedLikeFactoryMethod` explained above).
+
+For example:
+
+<pre class="syntax brush-csharp">
+public interface IFooFactory
+{
+    IFoo GetMySpecialFoo();
+}
+
+public class Foo : IFoo
+{
+    public Foo(IBar bar) {}
+}
+</pre>
+
+<pre class="syntax brush-csharp">
+kernel.Bind&lt;IFoo&gt;().To&lt;Foo&gt;().NamedLikeFactoryMethod&lt;IFooFactory&gt;(f => f.GetMySpecialFoo())
+
+kernel.Bind&lt;IBar&gt;().To&lt;Bar&gt;().WhenAnyAncestorNamedLikeFactoryMethod((IFooFactory f) => f.GetMySpecialFoo())
+</pre>
+
+Now, when an instance of `Foo` is created over the factory the condition of the binding from `IBar` to `Bar` is met and an instance of `Bar` is injected into `Foo`. If an instance of `Foo` is created otherwise, no compatible `IBar` will be found.
+
+This gives you a refactoring safe way to define conditional bindings on factory methods
+
 ## Example customisation: Treating the first factory method parameter as a name specifier
 
 If you wish to control the binding name based on a string in your code rather than this convention, this can be achieved by hooking in a [custom instance provider](Factory-interface%3A-custom-instance-providers) implemented as follows:-
