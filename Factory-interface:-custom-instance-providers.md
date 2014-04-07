@@ -2,8 +2,7 @@
 
 In some cases the default generated instance provider may not meet your exact requirements. In this circumstance, you can create your own implementation with customised behavior. This is achieved by implementing the `IInstanceProvider` interface:
 
-<pre class="syntax brush-csharp">
-```text
+```C#
 /// <summary>
 /// Provides instances to the interceptor.
 /// </summary>
@@ -19,7 +18,6 @@ public interface IInstanceProvider
     object GetInstance(IInstanceResolver instanceResolver, MethodInfo methodInfo, object[] arguments);
 }
 ```
-</pre>
 
 In most cases it is easier to derive from the [StandardInstanceProvider](https://github.com/ninject/ninject.extensions.factory/blob/master/src/Ninject.Extensions.Factory/Factory/StandardInstanceProvider.cs) and override the required methods to effect the desired behavior. The provider implements `GetInstance()` for you and handles the the special cases of `IEnumerable`, `ICollection`, `IList` and `Array`s for you and in turn declares the following methods that can be overriden to control the type, parameters, name and constraints used to resolve the instance:
 
