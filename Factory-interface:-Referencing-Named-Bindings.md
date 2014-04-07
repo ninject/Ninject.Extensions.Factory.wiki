@@ -9,7 +9,7 @@ IFoo GetMySpecialFoo()
 leads to the internally generated code performing the equivalent of the following resolution call:
 
 ```C#
-resolutionRoot.Get&lt;IFoo&gt;("MySpecialFoo");
+resolutionRoot.Get<Foo>("MySpecialFoo");
 ```
 
 ## Using `NamedLikeFactoryMethod` extension method to get name directly from factory method
@@ -28,12 +28,12 @@ public interface IFooFactory
 Instead of defining the binding with a name specified by a string:
 
 ```C#
-kernel.Bind&lt;IFoo&gt;().To&lt;Foo&gt;().Named("MySpecialFoo")
+kernel.Bind<IFoo>().To<Foo>().Named("MySpecialFoo")
 ```
 
 You can write:
 ```C#
-kernel.Bind&lt;IFoo&gt;().To&lt;Foo&gt;().NamedLikeFactoryMethod&lt;IFooFactory&gt;(f => f.GetMySpecialFoo())
+kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod<IFooFactory>(f => f.GetMySpecialFoo())
 ```
 
 This makes the naming convention explicit and therefore is easier to refactor.
@@ -57,9 +57,9 @@ public class Foo : IFoo
 ```
 
 ```C#
-kernel.Bind&lt;IFoo&gt;().To&lt;Foo&gt;().NamedLikeFactoryMethod&lt;IFooFactory&gt;(f => f.GetMySpecialFoo())
+kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod<IFooFactory>(f => f.GetMySpecialFoo())
 
-kernel.Bind&lt;IBar&gt;().To&lt;Bar&gt;().WhenAnyAncestorNamedLikeFactoryMethod((IFooFactory f) => f.GetMySpecialFoo())
+kernel.Bind<IBar>().To<Bar>().WhenAnyAncestorNamedLikeFactoryMethod((IFooFactory f) => f.GetMySpecialFoo())
 ```
 
 Now, when an instance of `Foo` is created over the factory the condition of the binding from `IBar` to `Bar` is met and an instance of `Bar` is injected into `Foo`. If an instance of `Foo` is created otherwise, no compatible `IBar` will be found.
@@ -88,5 +88,5 @@ class UseFirstArgumentAsNameInstanceProvider : StandardInstanceProvider
 using the following Binding expression syntax:-
 
 ```C#
-this.Bind&lt;IMyFactory&gt;().ToFactory(() => new UseFirstArgumentAsNameInstanceProvider());
+this.Bind<IMyFactory>().ToFactory(() => new UseFirstArgumentAsNameInstanceProvider());
 ```
