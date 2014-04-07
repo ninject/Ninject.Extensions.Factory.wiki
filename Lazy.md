@@ -20,6 +20,6 @@ class Foo
         ...
     }
 }
-</pre>
+```
 
 It is not necessary to perform any `Bind`ings etc. to enable the `Lazy<T>` mechanism; it is processed implicitly  by the default [instance provider](factory-interface%3a-custom-instance-providers) as long as the `Ninject.Extensions.Factory` extension is Loaded into the relevant Kernel.
