@@ -26,7 +26,7 @@ public interface IBarFactory
 This interface is declared near to the class that is using it (i.e., it doesn't have to go into a common Assembly unless you have other good reasons to do so). In the binding configuration it can now be bound using the ToFactory() Kernel extension method within the extension Assembly. This tells Ninject that it is to automatically implement a factory type to fulfill the specified interface and inject an instance of this factory into any object instance that requests an instance of the factory interface as it is being activated. In the case of our preceding example, the Binding statement looks like this:-
 
 ```C#
-kernel.Bind&lt;IBarFactory&gt;().ToFactory();
+kernel.Bind<IBarFactory>().ToFactory();
 ```
 
 Sometimes it is necessary to supply some arguments to parameters of the type being created. This can be achieved simply by adding the necessary parameters to the method declaration on the interface. The extension uses the convention that the parameter names in the method declaration should match the types and names used on the constructor of the type the factory is to resolve. The order of the parameters in the factory method and the constructor of the type being resolved do not have to match.
