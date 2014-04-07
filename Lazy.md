@@ -4,12 +4,12 @@ When employing this mechanism, the creation of the dependency is deferred until 
 
 The following illustrates how to utilise `Lazy<T>`-injection:
 
-<pre class="syntax brush-csharp">
+```C#
 class Foo
 {
-    readonly Lazy&lt;Bar&gt; lazyBar;
+    readonly Lazy<Bar> lazyBar;
 
-    public Foo(Lazy&lt;Bar&gt; bar)
+    public Foo(Lazy<Bar> bar)
     {
         this.lazyBar = bar;
     }
