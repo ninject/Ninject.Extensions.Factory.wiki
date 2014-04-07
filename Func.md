@@ -4,7 +4,7 @@ However, as a `Func` gives practically no discoverable information about the nat
 
 The following example illustrates what's involved in using `Func<T>`-injection:
 
-<pre class="syntax brush-csharp"></code>
+```C#
 class Foo
 {
     readonly Func&lt;Bar&gt; barFactory;
@@ -20,6 +20,6 @@ class Foo
         ...
     }
 }
-</code></pre>
+```
 
 That’s all you have to do in this case; there is no need to create a special binding for `Bar` as the inferring of the resolution strategy is automatically managed by the [standard provider](https://github.com/ninject/ninject.extensions.factory/blob/master/src/Ninject.Extensions.Factory/Factory/StandardInstanceProvider.cs)'s implicit behavior.
