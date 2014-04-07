@@ -7,9 +7,9 @@ The following example illustrates what's involved in using `Func<T>`-injection:
 ```C#
 class Foo
 {
-    readonly Func&lt;Bar&gt; barFactory;
+    readonly Func<Bar> barFactory;
 
-    public Foo(Func&lt;Bar&gt; barFactory)
+    public Foo(Func<Bar> barFactory)
     {
         this.barFactory = barFactory;
     }
