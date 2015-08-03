@@ -10,7 +10,7 @@ It's possible to use the factory as a dictionary adapter using the IInstanceProv
                 key = key.Substring(4);
             }
 
-            return ConfigurationManager.AppSettings[key];
+            return Convert.ChangeType(ConfigurationManager.AppSettings[key], methodInfo.ReturnType);
         }
     }
 
