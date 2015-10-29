@@ -33,7 +33,7 @@ kernel.Bind<IFoo>().To<Foo>().Named("MySpecialFoo")
 
 You can write:
 ```C#
-kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod<IFooFactory>(f => f.GetMySpecialFoo())
+kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod((IFooFactory f) => f.GetMySpecialFoo())
 ```
 
 This makes the naming convention explicit and therefore is easier to refactor.
