@@ -57,7 +57,7 @@ public class Foo : IFoo
 ```
 
 ```C#
-kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod<IFooFactory>(f => f.GetMySpecialFoo())
+kernel.Bind<IFoo>().To<Foo>().NamedLikeFactoryMethod((IFooFactory f) => f.GetMySpecialFoo())
 
 kernel.Bind<IBar>().To<Bar>().WhenAnyAncestorNamedLikeFactoryMethod((IFooFactory f) => f.GetMySpecialFoo())
 ```
